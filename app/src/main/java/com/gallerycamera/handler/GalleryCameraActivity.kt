@@ -67,7 +67,7 @@ class GalleryCameraActivity : Activity() {
             if (destination != null) {
                 copyToOutput(selectedUri, destination)
                 val result = Intent().apply {
-                    data = destination
+                    setData(destination)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     clipData = android.content.ClipData.newUri(contentResolver, "selected-image", destination)
                 }
